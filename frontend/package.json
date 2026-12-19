@@ -1,0 +1,1 @@
+{"name":"office-asset-demo","private":true,"type":"module","scripts":{"dev":"vite --host 127.0.0.1 --port 5173 --strictPort"},"dependencies":{"vite":"^6.0.0","react":"^19.0.0","react-dom":"^19.0.0"}}

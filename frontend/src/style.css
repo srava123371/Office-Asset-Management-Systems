@@ -1,0 +1,805 @@
+
+/* =========================
+   GLOBAL DESIGN
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #f1f5f9;
+    color: #1e293b;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 14px;
+}
+
+main {
+    width: 94%;
+    max-width: 1400px;
+    margin: 25px auto;
+}
+
+h1,
+h2,
+p {
+    margin-top: 0;
+}
+
+h2 {
+    font-size: 21px;
+    color: #0f172a;
+    margin-bottom: 20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header {
+    background: linear-gradient(
+        135deg,
+        #0f172a,
+        #1e3a8a
+    );
+    color: white;
+    padding: 30px;
+    border-radius: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+}
+
+.header h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    letter-spacing: 0.3px;
+}
+
+.header p {
+    color: #cbd5e1;
+    margin: 0;
+    font-size: 14px;
+}
+
+.section-title {
+    margin-bottom: 20px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    border: none;
+    padding: 12px 20px;
+    background: #0f766e;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    white-space: nowrap;
+}
+
+button:hover:not(:disabled) {
+    background: #115e59;
+    transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+    transform: translateY(0);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+}
+
+.logout-btn {
+    background: #ef4444;
+}
+
+.logout-btn:hover:not(:disabled) {
+    background: #dc2626;
+}
+
+.secondary-btn {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #cbd5e1;
+}
+
+.edit-btn {
+    background: #2563eb;
+    padding: 9px 16px;
+}
+
+.edit-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+.delete-btn {
+    background: #dc2626;
+    padding: 9px 16px;
+}
+
+.delete-btn:hover:not(:disabled) {
+    background: #b91c1c;
+}
+
+.assignment-btn {
+    background: #4f46e5;
+}
+
+.assignment-btn:hover:not(:disabled) {
+    background: #4338ca;
+}
+
+.print-btn {
+    background: #2563eb;
+}
+
+.print-btn:hover:not(:disabled) {
+    background: #1d4ed8;
+}
+
+/* =========================
+   LOGIN PAGE
+========================= */
+
+.login-container {
+    min-height: 65vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 25px 0;
+}
+
+.login-form {
+    width: 100%;
+    max-width: 430px;
+    padding: 35px;
+    background: white;
+    border-radius: 18px;
+    box-shadow: 0 10px 40px rgba(15, 23, 42, 0.10);
+}
+
+.login-icon {
+    width: 65px;
+    height: 65px;
+    background: #0f766e;
+    color: white;
+    border-radius: 18px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: 700;
+    margin: 0 auto 20px;
+}
+
+.login-form h2 {
+    text-align: center;
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.login-form p {
+    text-align: center;
+    color: #64748b;
+    margin-bottom: 25px;
+}
+
+.login-form .field {
+    margin-bottom: 20px;
+}
+
+.login-form button {
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* =========================
+   DASHBOARD CARDS
+========================= */
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 30px;
+}
+
+.stat-card {
+    background: white;
+    border-radius: 13px;
+    padding: 23px;
+    border-top: 4px solid;
+    box-shadow: 0 4px 15px rgba(15, 23, 42, 0.05);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.10);
+}
+
+.stat-card span {
+    display: block;
+    font-size: 14px;
+    font-weight: 600;
+    color: #64748b;
+}
+
+.stat-card strong {
+    display: block;
+    font-size: 35px;
+    margin: 12px 0;
+}
+
+.stat-card small {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.blue {
+    border-color: #2563eb;
+}
+
+.blue strong {
+    color: #2563eb;
+}
+
+.green {
+    border-color: #16a34a;
+}
+
+.green strong {
+    color: #16a34a;
+}
+
+.purple {
+    border-color: #9333ea;
+}
+
+.purple strong {
+    color: #9333ea;
+}
+
+.orange {
+    border-color: #ea580c;
+}
+
+.orange strong {
+    color: #ea580c;
+}
+
+.teal {
+    border-color: #0d9488;
+}
+
+.teal strong {
+    color: #0d9488;
+}
+
+.indigo {
+    border-color: #4f46e5;
+}
+
+.indigo strong {
+    color: #4f46e5;
+}
+
+/* =========================
+   CONTENT PANELS
+========================= */
+
+.panel {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 25px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+}
+
+.panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+.panel-heading h2 {
+    margin: 0;
+}
+
+.description {
+    color: #64748b;
+    margin-top: -8px;
+    margin-bottom: 24px;
+    line-height: 1.6;
+}
+
+/* =========================
+   FORMS
+========================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.purchase-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.assignment-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    min-width: 0;
+}
+
+.field label {
+    color: #334155;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+select {
+    width: 100%;
+    min-width: 0;
+    height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: white;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #94a3b8;
+}
+
+input:focus,
+select:focus {
+    border-color: #0d9488;
+    box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.12);
+}
+
+input:disabled,
+select:disabled {
+    background: #f1f5f9;
+    cursor: not-allowed;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.search-input {
+    max-width: 320px;
+}
+
+/* =========================
+   TABLES
+========================= */
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+    min-width: 550px;
+}
+
+thead {
+    background: #0f172a;
+    color: white;
+}
+
+th {
+    padding: 17px;
+    font-size: 13px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 17px;
+    border-bottom: 1px solid #e2e8f0;
+    font-size: 14px;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+tbody tr:hover {
+    background: #f0fdfa;
+}
+
+tfoot {
+    background: #e2e8f0;
+    color: #0f172a;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.category {
+    display: inline-block;
+    background: #dbeafe;
+    color: #1d4ed8;
+    padding: 6px 11px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.quantity-badge {
+    display: inline-block;
+    background: #dcfce7;
+    color: #15803d;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.assigned-badge {
+    display: inline-block;
+    background: #e0e7ff;
+    color: #4338ca;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+.empty {
+    padding: 30px;
+    text-align: center;
+    color: #64748b;
+}
+
+.record-count {
+    margin: 16px 0 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================
+   PURCHASE AND ASSIGNMENT FILTERS
+========================= */
+
+.purchase-filters,
+.assignment-filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr auto;
+    align-items: end;
+    gap: 16px;
+    padding: 20px;
+    margin-bottom: 22px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+}
+
+.purchase-filters button,
+.assignment-filters button {
+    height: 44px;
+}
+
+/* =========================
+   OFFICE ASSET ASSIGNMENT
+========================= */
+
+.assignment-panel {
+    border-top: 4px solid #4f46e5;
+}
+
+.assignment-panel h2 {
+    color: #3730a3;
+}
+
+.assignment-grid input:focus,
+.assignment-grid select:focus {
+    border-color: #4f46e5;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.12);
+}
+
+.stock-info {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+.assignment-history {
+    margin-top: 25px;
+}
+
+.assignment-history thead {
+    background: #312e81;
+}
+
+.assignment-history tbody tr:hover {
+    background: #eef2ff;
+}
+
+/* =========================
+   INVENTORY REPORT
+========================= */
+
+.report-panel {
+    border-top: 4px solid #0d9488;
+}
+
+.report-panel h2 {
+    color: #0f766e;
+}
+
+.report-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.report-track {
+    width: 100%;
+    min-width: 120px;
+    height: 12px;
+    background: #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 6px;
+}
+
+.report-bar {
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        #0d9488,
+        #22c55e
+    );
+    border-radius: 10px;
+    transition: width 0.4s ease;
+}
+
+.report-panel small {
+    color: #64748b;
+    font-weight: 600;
+}
+
+/* =========================
+   NOTIFICATIONS
+========================= */
+
+.alert {
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-weight: 600;
+}
+
+.success {
+    background: #dcfce7;
+    color: #166534;
+    border-left: 4px solid #16a34a;
+}
+
+.error {
+    background: #fee2e2;
+    color: #991b1b;
+    border-left: 4px solid #dc2626;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    padding: 22px 10px;
+    text-align: center;
+    color: #64748b;
+    font-size: 13px;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #e2e8f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* =========================
+   RESPONSIVE DESIGN
+========================= */
+
+@media (max-width: 1100px) {
+
+    .dashboard {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .purchase-grid,
+    .assignment-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+
+    main {
+        width: 95%;
+        margin: 15px auto;
+    }
+
+    .header {
+        padding: 20px;
+        flex-wrap: wrap;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .dashboard {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .form-grid,
+    .purchase-grid,
+    .assignment-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .purchase-filters,
+    .assignment-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .panel {
+        padding: 18px;
+    }
+
+    .stat-card {
+        padding: 18px;
+    }
+
+    .search-input {
+        max-width: 100%;
+    }
+
+    .actions {
+        flex-wrap: wrap;
+    }
+
+    .report-actions {
+        width: 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .dashboard {
+        grid-template-columns: 1fr;
+    }
+
+    .login-form {
+        padding: 22px;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+
+    .form-actions button,
+    .report-actions button {
+        width: 100%;
+    }
+}
+
+/* =========================
+   PRINT REPORT
+========================= */
+
+@media print {
+
+    body {
+        background: white;
+        color: black;
+    }
+
+    main {
+        width: 100%;
+        max-width: none;
+        margin: 0;
+    }
+
+    main > *:not(.report-panel) {
+        display: none !important;
+    }
+
+    .report-actions {
+        display: none !important;
+    }
+
+    .report-panel {
+        border: none;
+        box-shadow: none;
+        padding: 10px;
+    }
+
+    .table-wrapper {
+        overflow: visible;
+    }
+
+    table {
+        min-width: 0;
+    }
+
+    tr {
+        break-inside: avoid;
+    }
+
+    .report-bar,
+    thead,
+    tfoot {
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+}
