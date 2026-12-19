@@ -382,3 +382,17 @@ urlpatterns = [
     ),
 
 ]
+from django.http import JsonResponse
+
+
+def home(request):
+    return JsonResponse({
+        "project": "Office Asset Management System",
+        "status": "Backend running successfully"
+    })
+
+
+urlpatterns += [
+    path("", home),
+]
+

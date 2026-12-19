@@ -183,3 +183,45 @@ STATIC_ROOT = BASE_DIR / 'staticfiles'
 # ==============================
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
+# ==============================
+# RENDER PRODUCTION CONFIGURATION
+# ==============================
+
+import dj_database_url
+
+WSGI_APPLICATION = "wsgi.application"
+
+if os.getenv("DJANGO_ENV") == "production":
+
+    DEBUG = False
+
+    SECRET_KEY = os.environ["SECRET_KEY"]
+
+    ALLOWED_HOSTS = [
+        os.environ["RENDER_EXTERNAL_HOSTNAME"]
+    ]
+
+    DATABASES["default"] = dj_database_url.parse(
+        os.environ["DATABASE_URL"],
+        conn_max_age=60
+    )
+
+    FRONTEND_URL = os.getenv("FRONTEND_URL", "").rstrip("/")
+
+    CORS_ALLOWED_ORIGINS = (
+        [FRONTEND_URL] if FRONTEND_URL else []
+    )
+
+    MIDDLEWARE.insert(
+        1,
+        "whitenoise.middleware.WhiteNoiseMiddleware"
+    )
+
+    SECURE_PROXY_SSL_HEADER = (
+        "HTTP_X_FORWARDED_PROTO",
+        "https"
+    )
+
+    SESSION_COOKIE_SECURE = True
+
+    CSRF_COOKIE_SECURE = True
